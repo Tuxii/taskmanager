@@ -1,4 +1,6 @@
 class Task < ApplicationRecord
+  before_validation :set_default_status
+
   validates :title, presence: true, length: { minimum: 3, maximum: 255 }
   validates :status, presence: true
   validates :priority, presence: true
@@ -21,5 +23,11 @@ class Task < ApplicationRecord
 
   def overdue?
     !done? && due_on.present? && due_on < Date.current
+  end
+
+  private
+
+  def set_default_status
+    self.status ||= :todo
   end
 end

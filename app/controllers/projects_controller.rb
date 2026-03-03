@@ -1,9 +1,9 @@
 class ProjectsController < ApplicationController
-  before_action :set_project, only: %i[ show edit update destroy ]
+  before_action :set_project, only: %i[ show edit update destroy archive unarchive ]
 
   # GET /projects or /projects.json
   def index
-    @projects = Project.all
+    @projects = params[:archived] == "true" ? Project.archived : Project.active
   end
 
   # GET /projects/1 or /projects/1.json
@@ -45,6 +45,18 @@ class ProjectsController < ApplicationController
         format.json { render json: @project.errors, status: :unprocessable_entity }
       end
     end
+  end
+
+  # PATCH /projects/1/archive
+  def archive
+    @project.archive!
+    redirect_to @project, notice: "Projet archivé.", status: :see_other
+  end
+
+  # PATCH /projects/1/unarchive
+  def unarchive
+    @project.unarchive!
+    redirect_to @project, notice: "Projet désarchivé.", status: :see_other
   end
 
   # DELETE /projects/1 or /projects/1.json
