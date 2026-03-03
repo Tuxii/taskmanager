@@ -35,7 +35,12 @@
       <% @tasks.each do |task| %>
         <tr>
           <td><%= link_to task.project.name, task.project if task.project.present? %></td>
-          <td><%= task.title %></td>
+          <td>
+            <%= task.title %>
+            <% task.tags.each do |tag| %>
+              <span class="badge bg-secondary"><%= tag.name %></span>
+            <% end %>
+          </td>
           <td><%= status_badge(task.status) %></td>
           <td><%= priority_badge(task.priority) %></td>
           <td><%= l task.due_on if task.due_on.present? %></td>

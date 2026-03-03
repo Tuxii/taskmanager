@@ -7,6 +7,8 @@ class Task < ApplicationRecord
   enum :priority, %i[low medium high]
 
   belongs_to :project, optional: true
+  has_many :taggings, dependent: :destroy
+  has_many :tags, through: :taggings
 
   scope :urgent, -> { where(priority: :high).where.not(status: :done) }
   scope :overdue, -> { where(due_on: ...Date.current).where.not(status: :done) }

@@ -20,6 +20,13 @@
   </div>
 
   <div>
+    <strong>Tags:</strong>
+    <% task.tags.each do |tag| %>
+      <span class="badge bg-secondary"><%= tag.name %></span>
+    <% end %>
+  </div>
+
+  <div>
     <strong>Due on:</strong>
     <%= l task.due_on if task.due_on.present? %>
   </div>
