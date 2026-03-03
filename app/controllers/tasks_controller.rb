@@ -4,6 +4,14 @@ class TasksController < ApplicationController
   # GET /tasks or /tasks.json
   def index
     @tasks = Task.all
+
+    if params[:status].present?
+      @tasks = @tasks.by_status(params[:status])
+    end
+
+    if params[:priority].present?
+      @tasks = @tasks.by_priority(params[:priority])
+    end
   end
 
   # GET /tasks/1 or /tasks/1.json
