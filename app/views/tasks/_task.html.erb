@@ -1,0 +1,22 @@
+<div id="<%= dom_id task %>">
+  <div>
+    <strong>Title:</strong>
+    <%= task.title %>
+  </div>
+
+  <div>
+    <strong>Status:</strong>
+    <%= status_badge(task.status) %>
+  </div>
+
+  <div>
+    <strong>Priority:</strong>
+    <%= priority_badge(task.priority) %>
+  </div>
+
+  <div>
+    <strong>Due on:</strong>
+    <%= l task.due_on if task.due_on.present? %>
+  </div>
+
+</div>
