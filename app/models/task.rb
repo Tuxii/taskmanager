@@ -1,2 +1,16 @@
 class Task < ApplicationRecord
+  validates :title, presence: true, length: { minimum: 3, maximum: 255 }
+  validates :status, presence: true
+  validates :priority, presence: true
+
+  enum :status, %i[todo in_progress done]
+  enum :priority, %i[low medium high]
+
+  def urgent?
+    high? && !done?
+  end
+
+  def overdue?
+    !done? && due_on.present? && due_on < Date.current
+  end
 end
