@@ -1,5 +1,10 @@
 <div id="<%= dom_id task %>">
   <div>
+    <strong>Project:</strong>
+    <%= link_to task.project.name, task.project if task.project.present? %>
+  </div>
+
+  <div>
     <strong>Title:</strong>
     <%= task.title %>
   </div>

@@ -6,6 +6,8 @@ class Task < ApplicationRecord
   enum :status, %i[todo in_progress done]
   enum :priority, %i[low medium high]
 
+  belongs_to :project, optional: true
+
   def urgent?
     high? && !done?
   end

@@ -10,13 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_03_040526) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_03_060443) do
+  create_table "projects", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
   create_table "tasks", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.date "due_on"
     t.integer "priority"
+    t.integer "project_id"
     t.integer "status"
     t.string "title"
     t.datetime "updated_at", null: false
+    t.index ["project_id"], name: "index_tasks_on_project_id"
   end
+
+  add_foreign_key "tasks", "projects"
 end

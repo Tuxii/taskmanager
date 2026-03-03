@@ -6,6 +6,7 @@
   <table class="table table-striped table-bordered">
     <thead>
       <tr>
+        <th>Project</th>
         <th>Title</th>
         <th>Status</th>
         <th>Priority</th>
@@ -16,6 +17,7 @@
     <tbody>
       <% @tasks.each do |task| %>
         <tr>
+          <td><%= link_to task.project.name, task.project if task.project.present? %></td>
           <td><%= task.title %></td>
           <td><%= status_badge(task.status) %></td>
           <td><%= priority_badge(task.priority) %></td>

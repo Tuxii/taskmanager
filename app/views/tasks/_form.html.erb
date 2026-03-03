@@ -12,6 +12,11 @@
   <% end %>
 
   <div class="mb-3">
+    <%= form.label :project, class: "form-label" %>
+    <%= form.collection_select :project_id, Project.all, :id, :name, { include_blank: true }, class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
     <%= form.label :title, class: "form-label" %>
     <%= form.text_field :title, class: "form-control" %>
   </div>
