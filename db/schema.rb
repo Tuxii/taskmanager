@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_03_070811) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_03_084238) do
   create_table "projects", force: :cascade do |t|
     t.boolean "archived", default: false
     t.datetime "created_at", null: false
@@ -21,10 +21,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_03_070811) do
   create_table "taggings", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "tag_id", null: false
-    t.integer "task_id", null: false
+    t.integer "taggable_id", null: false
+    t.string "taggable_type", null: false
     t.datetime "updated_at", null: false
     t.index ["tag_id"], name: "index_taggings_on_tag_id"
-    t.index ["task_id"], name: "index_taggings_on_task_id"
+    t.index ["taggable_type", "taggable_id"], name: "index_taggings_on_taggable"
   end
 
   create_table "tags", force: :cascade do |t|
@@ -46,6 +47,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_03_070811) do
   end
 
   add_foreign_key "taggings", "tags"
-  add_foreign_key "taggings", "tasks"
   add_foreign_key "tasks", "projects"
 end

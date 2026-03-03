@@ -77,6 +77,6 @@ class ProjectsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def project_params
-      params.expect(project: [ :name ])
+      params.expect(project: [ :name, tag_ids: [] ])
     end
 end

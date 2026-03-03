@@ -7,6 +7,14 @@
   <% end %>
 </h1>
 
+<% if @project.tags.any? %>
+  <p>
+    <% @project.tags.each do |tag| %>
+      <span class="badge bg-secondary"><%= tag.name %></span>
+    <% end %>
+  </p>
+<% end %>
+
 <h3>Tâches (<%= @project.tasks.count %>)</h3>
 
 <% if @project.tasks.any? %>
