@@ -1,9 +1,10 @@
 <% content_for :title, "Editing project" %>
 
-<h1>Editing project</h1>
+<%= turbo_frame_tag @project do %>
+  <h1>Editing project</h1>
 
-<%= render "form", project: @project %>
-
+  <%= render "form", project: @project %>
+<% end %>
 <br>
 
 <div>

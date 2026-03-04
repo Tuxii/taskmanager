@@ -4,6 +4,7 @@ Rails.application.routes.draw do
       patch :archive
       patch :unarchive
     end
+    resources :tasks, only: [ :index ], controller: "projects/tasks"
   end
   resources :tasks
   get "pages/home"

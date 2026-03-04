@@ -1,0 +1,26 @@
+<%= turbo_frame_tag "project_tasks" do %>
+  <% if @project.tasks.any? %>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Status</th>
+          <th>Priorité</th>
+          <th>Échéance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @project.tasks.each do |task| %>
+          <tr>
+            <td><%= link_to task.title, task %></td>
+            <td><%= status_badge(task.status) %></td>
+            <td><%= priority_badge(task.priority) %></td>
+            <td><%= l task.due_on if task.due_on.present? %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="text-muted">Aucune tâche pour ce projet.</p>
+  <% end %>
+<% end %>
