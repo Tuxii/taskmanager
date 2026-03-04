@@ -49,7 +49,7 @@
           <td>
             <%= link_to "Show", task, class: "btn btn-sm btn-primary" %>
             <%= link_to "Edit", edit_task_path(task), class: "btn btn-sm btn-secondary" %>
-            <%= button_to "Destroy", task, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+            <%= button_to "Destroy", task, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger", data: { turbo_confirm: "Êtes vous-sûr ?"} %>
           </td>
         </tr>
       <% end %>

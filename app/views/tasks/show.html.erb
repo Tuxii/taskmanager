@@ -4,5 +4,5 @@
   <%= link_to "Edit this task", edit_task_path(@task) %> |
   <%= link_to "Back to tasks", tasks_path %>
 
-  <%= button_to "Destroy this task", @task, method: :delete, class: "btn btn-danger" %>
+  <%= link_to "Destroy this task", @task, data: { turbo_confirm: "Êtes vous-sûr ?", turbo_method: :delete } %>
 </div>
