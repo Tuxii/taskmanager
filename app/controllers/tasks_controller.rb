@@ -32,10 +32,7 @@ class TasksController < ApplicationController
     @task = Task.new(task_params)
 
     if @task.save
-      respond_to do |format|
-        format.turbo_stream
-        format.html { redirect_to tasks_path, notice: "Task was successfully created." }
-      end
+      redirect_to tasks_path, notice: "Task was successfully created."
     else
       render :new, status: :unprocessable_entity
     end
@@ -57,11 +54,7 @@ class TasksController < ApplicationController
   # DELETE /tasks/1 or /tasks/1.json
   def destroy
     @task.destroy!
-
-    respond_to do |format|
-      format.turbo_stream
-      format.html { redirect_to tasks_path, notice: "Task was successfully destroyed.", status: :see_other }
-    end
+    redirect_to tasks_path, notice: "Task was successfully destroyed.", status: :see_other
   end
 
   private

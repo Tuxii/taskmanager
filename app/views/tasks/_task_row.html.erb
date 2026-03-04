@@ -12,6 +12,6 @@
   <td>
     <%= link_to "Show", task, class: "btn btn-sm btn-primary" %>
     <%= link_to "Edit", edit_task_path(task), class: "btn btn-sm btn-secondary" %>
-    <%= button_to "Destroy", task, method: :delete, class: "btn btn-sm btn-danger", data: { turbo_confirm: "Supprimer cette tâche ?" } %>
+    <%= button_to "Destroy", task, method: :delete, class: "btn btn-sm btn-danger", data: { turbo_confirm: "Supprimer cette tâche ?", turbo_frame: "_top" } %>
   </td>
 </tr>

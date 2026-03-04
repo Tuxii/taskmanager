@@ -1,4 +1,7 @@
 <% content_for :title, "Tasks" %>
+<% content_for :head do %>
+  <%= turbo_refreshes_with method: :morph, scroll: :preserve %>
+<% end %>
 
 <h1>Tasks</h1>
 
