@@ -1,0 +1,17 @@
+<tr id="<%= dom_id(task) %>">
+  <td><%= link_to task.project.name, task.project if task.project.present? %></td>
+  <td>
+    <%= task.title %>
+    <% task.tags.each do |tag| %>
+      <span class="badge bg-secondary"><%= tag.name %></span>
+    <% end %>
+  </td>
+  <td><%= status_badge(task.status) %></td>
+  <td><%= priority_badge(task.priority) %></td>
+  <td><%= l task.due_on if task.due_on.present? %></td>
+  <td>
+    <%= link_to "Show", task, class: "btn btn-sm btn-primary" %>
+    <%= link_to "Edit", edit_task_path(task), class: "btn btn-sm btn-secondary" %>
+    <%= button_to "Destroy", task, method: :delete, class: "btn btn-sm btn-danger", data: { turbo_confirm: "Supprimer cette tâche ?" } %>
+  </td>
+</tr>

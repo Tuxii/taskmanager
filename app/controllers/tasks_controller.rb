@@ -31,14 +31,13 @@ class TasksController < ApplicationController
   def create
     @task = Task.new(task_params)
 
-    respond_to do |format|
-      if @task.save
+    if @task.save
+      respond_to do |format|
+        format.turbo_stream
         format.html { redirect_to tasks_path, notice: "Task was successfully created." }
-        format.json { render :show, status: :created, location: @task }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @task.errors, status: :unprocessable_entity }
       end
+    else
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -60,8 +59,8 @@ class TasksController < ApplicationController
     @task.destroy!
 
     respond_to do |format|
+      format.turbo_stream
       format.html { redirect_to tasks_path, notice: "Task was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
     end
   end
 
